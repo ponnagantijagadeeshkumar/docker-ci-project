@@ -40,6 +40,48 @@ pipeline {
             }
         }
 
+        stage('Health Check') {
+
+            steps {
+
+                bat 'timeout /t 5 > nul'
+
+                bat 'curl http://localhost:5000'
+
+            }
+
+        }
+
+        stage('Verify Container') {
+
+            steps {
+
+                bat 'docker ps'
+
+            }
+
+        }
+
+        stage('Container Logs') {
+
+            steps {
+
+                bat 'docker logs flask-app'
+
+            }
+
+        }
+
+        stage('Cleanup') {
+
+            steps {
+
+                bat 'docker image prune -f'
+
+            }
+
+        }
+
     }
 
     post {
